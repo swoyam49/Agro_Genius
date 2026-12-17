@@ -1,5 +1,16 @@
-"""Crop recommendation model with version tracking."""
+"""Crop recommendation model with version tracking.
 
+The model tracks versions using ModelVersion objects that store:
+- version string (e.g., "2.0.0")
+- date of creation (datetime object)
+- weights dictionary (model component weights summing to 1.0)
+
+Version history enables:
+- Reproducible experiments
+- Model comparison over time
+- Rollback to previous versions
+- Version-aware predictions
+"""
 import joblib
 import os
 from datetime import datetime
